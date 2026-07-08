@@ -1,0 +1,9 @@
+Project Name,Department,Start Date,End Date,Budget,Spent Amount,Project Status,Team Size,Priority,Manager
+AI Chatbot Platform,Engineering,2024-01-15,2024-12-31,150000,142000,Active,8,High,Alice Johnson
+Cloud Migration,IT Infrastructure,2024-03-01,2024-09-30,200000,195000,Active,6,High,Bob Smith
+Mobile App v2.0,Product,2024-02-01,2024-08-31,90000,85000,Delayed,5,Medium,Carol White
+Data Lake Setup,Data Analytics,2024-01-01,2024-06-30,120000,118000,Completed,4,High,David Lee
+Security Audit Tool,Cybersecurity,2024-04-15,2024-10-15,75000,30000,Active,3,Medium,Eve Brown
+DevOps Pipeline,Engineering,2024-05-01,2024-11-30,100000,95000,Delayed,5,High,Alice Johnson
+Customer Portal,Product,2024-03-15,2024-09-15,60000,58000,Active,4,Low,Frank Green
+ML Recommendation Engine,Data Analytics,2024-06-01,2025-03-01,180000,45000,Active,7,High,David Lee
