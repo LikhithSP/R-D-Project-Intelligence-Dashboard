@@ -97,6 +97,26 @@ def upload_file(file: UploadFile = File(...), db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail=str(e))
 
 
+def _build_filters(
+    department: Optional[str] = None,
+    project_status: Optional[str] = None,
+    priority: Optional[str] = None,
+    manager: Optional[str] = None,
+    year: Optional[int] = None,
+) -> dict:
+    return {
+        k: v
+        for k, v in {
+            "department": department,
+            "project_status": project_status,
+            "priority": priority,
+            "manager": manager,
+            "year": year,
+        }.items()
+        if v is not None
+    }
+
+
 @router.get("/kpi")
 def get_kpis(
     db: Session = Depends(get_db),
@@ -106,26 +126,34 @@ def get_kpis(
     manager: Optional[str] = None,
     year: Optional[int] = None,
 ):
-    filters = {
-        "department": department,
-        "project_status": project_status,
-        "priority": priority,
-        "manager": manager,
-        "year": year,
-    }
+    filters = _build_filters(department, project_status, priority, manager, year)
     return compute_kpis(db, filters)
 
 
 @router.get("/dashboard/executive")
-def executive_dashboard(db: Session = Depends(get_db), **filters):
-    filters = {k: v for k, v in filters.items() if v is not None}
+def executive_dashboard(
+    db: Session = Depends(get_db),
+    department: Optional[str] = None,
+    project_status: Optional[str] = None,
+    priority: Optional[str] = None,
+    manager: Optional[str] = None,
+    year: Optional[int] = None,
+):
+    filters = _build_filters(department, project_status, priority, manager, year)
     kpis = compute_kpis(db, filters)
     return {"kpis": kpis}
 
 
 @router.get("/dashboard/health")
-def project_health_dashboard(db: Session = Depends(get_db), **filters):
-    filters = {k: v for k, v in filters.items() if v is not None}
+def project_health_dashboard(
+    db: Session = Depends(get_db),
+    department: Optional[str] = None,
+    project_status: Optional[str] = None,
+    priority: Optional[str] = None,
+    manager: Optional[str] = None,
+    year: Optional[int] = None,
+):
+    filters = _build_filters(department, project_status, priority, manager, year)
     return {
         "status_distribution": status_distribution(db, filters),
         "department_projects": department_projects(db, filters),
@@ -135,8 +163,15 @@ def project_health_dashboard(db: Session = Depends(get_db), **filters):
 
 
 @router.get("/dashboard/resources")
-def resource_dashboard(db: Session = Depends(get_db), **filters):
-    filters = {k: v for k, v in filters.items() if v is not None}
+def resource_dashboard(
+    db: Session = Depends(get_db),
+    department: Optional[str] = None,
+    project_status: Optional[str] = None,
+    priority: Optional[str] = None,
+    manager: Optional[str] = None,
+    year: Optional[int] = None,
+):
+    filters = _build_filters(department, project_status, priority, manager, year)
     return {
         "team_utilization": team_utilization(db),
         "resource_allocation": resource_allocation(db, filters),
@@ -145,8 +180,15 @@ def resource_dashboard(db: Session = Depends(get_db), **filters):
 
 
 @router.get("/dashboard/forecast")
-def forecast_dashboard(db: Session = Depends(get_db), **filters):
-    filters = {k: v for k, v in filters.items() if v is not None}
+def forecast_dashboard(
+    db: Session = Depends(get_db),
+    department: Optional[str] = None,
+    project_status: Optional[str] = None,
+    priority: Optional[str] = None,
+    manager: Optional[str] = None,
+    year: Optional[int] = None,
+):
+    filters = _build_filters(department, project_status, priority, manager, year)
     return {
         "expected_budget_consumption": expected_budget_consumption(db, filters),
         "expected_completion_dates": expected_completion_dates(db, filters),
